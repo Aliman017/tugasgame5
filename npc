@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class npc : MonoBehaviour
+{
+    public Transform target;
+    public float speed = 6f;
+
+    private Rigidbody2D rb;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    void FixedUpdate()
+    {
+        if (target != null)
+        {
+            Debug.Log("Ngejar player");
+
+            Vector2 direction = (target.position - transform.position).normalized;
+            rb.velocity = direction * speed;
+        }
+        else
+        {
+            Debug.Log("Target kosong!");
+            rb.velocity = Vector2.zero;
+        }
+    }
+}
